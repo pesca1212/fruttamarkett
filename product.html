@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fragola Bea - FruttaMarket</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:0}
+.navbar{display:flex;justify-content:space-between;align-items:center;background:#131921;color:white;padding:5px}
+.navbar .logo{font-weight:bold}
+.navbar .cart{position:relative;cursor:pointer}
+.navbar .cart span{background:red;color:white;border-radius:50%;padding:2px 6px;position:absolute;top:-5px;right:-10px;font-size:12px}
+.container{padding:10px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.product-img{flex:1;min-width:200px}
+.product-img img{width:100%;border-radius:10px}
+.product-info{flex:1;min-width:200px}
+.price{color:green;font-weight:bold;font-size:20px}
+button{background:#ffd814;border:none;padding:10px;border-radius:5px;cursor:pointer;margin-top:10px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center}
+.modal-content{background:white;padding:20px;border-radius:10px;width:90%;max-width:400px;text-align:center}
+.close{float:right;cursor:pointer;font-weight:bold;color:red}
+input{width:90%;padding:5px;margin:5px 0;border-radius:5px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">🍌FruttaMarket</div>
+  <div class="cart" id="cart-btn">🛒 Carrello <span id="cart-count">0</span></div>
+</div>
+
+<div class="container">
+  <div class="product-img">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Strawberries.jpg" alt="Fragola Bea">
+  </div>
+  <div class="product-info">
+    <h1>Fragola Bea</h1>
+    <p class="desc">Dolce fuori, sarcastica dentro.</p>
+    <p class="price">€3.89</p>
+    <button id="add-btn">Aggiungi al carrello</button>
+  </div>
+</div>
+
+<!-- MODAL CARRELLO -->
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <span class="close" id="cart-close">&times;</span>
+    <h2>Carrello</h2>
+    <ul id="cart-items"></ul>
+    <p id="cart-total"></p>
+    <button id="pay-btn">Paga Ora 💳</button>
+  </div>
+</div>
+
+<!-- MODAL PAGAMENTO -->
+<div class="modal" id="pay-modal">
+  <div class="modal-content">
+    <span class="close" id="pay-close">&times;</span>
+    <h2>Pagamento Finto</h2>
+    <input type="text" id="card" placeholder="Numero carta">
+    <input type="text" id="name" placeholder="Nome intestatario">
+    <input type="text" id="exp" placeholder="MM/AA">
+    <input type="text" id="cvv" placeholder="CVV">
+    <button id="confirm-pay">Conferma Pagamento</button>
+    <p id="pay-message"></p>
+  </div>
+</div>
+
+<script>
+let cart=[], cartCount=0;
+const cartBtn=document.getElementById('cart-btn');
+const cartModal=document.getElementById('cart-modal');
+const cartClose=document.getElementById('cart-close');
+const cartItems=document.getElementById('cart-items');
+const cartTotal=document.getElementById('cart-total');
+const payBtn=document.getElementById('pay-btn');
+const payModal=document.getElementById('pay-modal');
+const payClose=document.getElementById('pay-close');
+const confirmPay=document.getElementById('confirm-pay');
+const payMessage=document.getElementById('pay-message');
+const addBtn=document.getElementById('add-btn');
+
+addBtn.onclick=()=>{
+  cart.push({name:'Fragola Bea', price:3.89});
+  cartCount++;
+  document.getElementById('cart-count').innerText=cartCount;
+  addBtn.animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:200});
+};
+
+cartBtn.onclick=()=>{
+  cartItems.innerHTML='';
+  let total=0;
+  cart.forEach(p=>{
+    const li=document.createElement('li');
+    li.textContent=p.name+' €'+p.price.toFixed(2);
+    cartItems.appendChild(li);
+    total+=p.price;
+  });
+  cartTotal.textContent='Totale: €'+total.toFixed(2);
+  cartModal.style.display='flex';
+};
+
+cartClose.onclick=()=>cartModal.style.display='none';
+payBtn.onclick=()=>{
+  cartModal.style.display='none';
+  payModal.style.display='flex';
+  payMessage.textContent='';
+};
+payClose.onclick=()=>payModal.style.display='none';
+confirmPay.onclick=()=>{
+  let total=cart.reduce((a,b)=>a+b.price,0);
+  payMessage.textContent=Pagamento completato! Totale: €${total.toFixed(2)}. Grazie per aver comprato frutti parlanti 😎;
+  cart=[]; cartCount=0; document.getElementById('cart-count').innerText=0;
+};
+window.onclick=e=>{
+  if(e.target==cartModal) cartModal.style.display='none';
+  if(e.target==payModal) payModal.style.display='none';
+}
+</script>
+
+</body>
+</html>
